@@ -1,5 +1,13 @@
 from collections import ChainMap
 
+def recording_node(track_node):
+    """The recording for a track.
+
+    Tracks from a release wrap their recording; a standalone recording is
+    handed to metadata processors as the recording node itself.
+    """
+    return track_node.get("recording", track_node)
+
 def script_variables_for_relation(rel):
     key_base = '~{}:{}:{}'.format(rel["target-type"], rel["direction"], rel["type"]).replace(' ', '_')
     non_none = list(filter(lambda x: x is not None, [rel["begin"], rel["end"]]))
@@ -11,7 +19,7 @@ def script_variables_for_relation(rel):
     }
 
 def script_variables_for_recording(recording):
-    relations = recording["relations"]
+    relations = recording.get("relations", [])
     script_variables = dict(ChainMap(*map(script_variables_for_relation, relations)))
     return script_variables
 
