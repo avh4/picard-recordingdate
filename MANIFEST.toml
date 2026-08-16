@@ -1,0 +1,20 @@
+# Recording Date plugin manifest for Picard v3
+uuid = "c7aa802b-f150-467a-95fb-6759b8f43a5d"
+name = "Recording date"
+description = "Tags music with the original recording date, and provides recording relationship dates as scripting variables."
+api = ["3.0"]
+
+authors = ["Aaron VonderHaar (avh4)"]
+categories = ["metadata", "scripting"]
+license = "MIT"
+license_url = "https://opensource.org/licenses/MIT"
+version = "0.2.0"
+homepage = "https://github.com/avh4/picard-recordingdate"
+report_bugs_to = "https://github.com/avh4/picard-recordingdate/issues"
+long_description = """
+Sets `recordingdate` to the date the recording was made, taken from the first
+available of the recording's performance, event, place, or area relationships.
+
+The individual relationship dates are also exposed as hidden variables for use
+in scripting, such as `%_work:forward:performance:last%`.
+"""

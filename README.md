@@ -1,7 +1,25 @@
-# Recording Date plugin **BETA VERSION**
+# Recording Date plugin
 
 This plugin has the goal of tagging music with the original recording date,
 but also provides several additional variables for use in scripting.
+
+## Requirements
+
+MusicBrainz Picard v3.0 or later. Picard v2 is no longer supported; the last v2
+release of this plugin is tagged in git.
+
+## Installing
+
+Picard v3 loads plugins from directories rather than zip files, so there is
+nothing to build:
+
+```sh
+./install.sh
+```
+
+That copies the plugin into Picard's plugin folder (override the location with
+`PICARD_PLUGIN_DIR`). Restart Picard and enable the plugin under
+Options > Plugins.
 
 ## Metadata tags
 

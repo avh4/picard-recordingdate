@@ -1,6 +1,6 @@
 import unittest
 
-from recording_date import add_recording_metadata
+from recording_date import add_recording_metadata, recording_node
 
 def track_with_relation(relation):
     return track_with_relations([relation])
@@ -93,7 +93,28 @@ class ScriptVariablesTest(unittest.TestCase):
 
         self.assertEqual(metadata["~area:backward:recorded_in:begin"], "1932-04-03")
 
+class RecordingNodeTest(unittest.TestCase):
+    def test_track_from_a_release_wraps_its_recording(self):
+        track_node = {
+            "id": "track-mbid",
+            "recording": {"id": "recording-mbid"},
+        }
+
+        self.assertEqual(recording_node(track_node)["id"], "recording-mbid")
+
+    def test_standalone_recording_is_the_node_itself(self):
+        track_node = {"id": "recording-mbid"}
+
+        self.assertEqual(recording_node(track_node)["id"], "recording-mbid")
+
 class MetadataTest(unittest.TestCase):
+    def test_recording_without_relations(self):
+        metadata = {}
+
+        add_recording_metadata(metadata, {"id": "recording-mbid"})
+
+        self.assertEqual(metadata["recordingdate"], None)
+
     def test_standalone_recording(self):
         metadata = {}
 
