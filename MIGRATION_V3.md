@@ -67,6 +67,25 @@ api.mb_api.get_track_by_id(recording_id, handler, inc=RECORDING_INCLUDES)
 `get_track_by_id` requests `/ws/2/recording/<id>`. Responses are parsed as JSON
 by default.
 
+That call is only used for standalone recordings now. Asking for one recording
+per track meant hundreds of lookups for a box set, which MusicBrainz answers
+with 503s once it has had enough, so a release is fetched with a single browse
+instead:
+
+```python
+api.mb_api.browse_recordings(handler, inc=RECORDING_INCLUDES, release=release_id,
+                             limit='100', offset='0')
+```
+
+Browse accepts the same relationship includes as a direct lookup and returns
+`recordings` along with `recording-count`, 100 at a time. The Complete Riverside
+Recordings has 158 recordings, so it costs two requests rather than 158.
+
+Every track on a release is processed in one synchronous pass, before the event
+loop can deliver any reply, so the first track can start the request and the
+rest simply add themselves to it. Reloads are told apart by identity of the
+release node, which Picard parses afresh each time.
+
 Handlers take exactly three arguments, `(document, reply, error)`, and are
 called with three arguments on every path including failures — where `document`
 is `b''` rather than `None`, so `error` is the only reliable success check.
